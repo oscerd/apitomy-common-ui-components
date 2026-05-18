@@ -70,3 +70,12 @@ If you are still on earlier versions, follow the appropriate upgrade guides firs
 ### Known Issues
 - Modal components use the deprecated Modal from PatternFly v6. This will be addressed in a future
   release.
+
+## Security
+
+This library performs no cryptographic operations of its own. When the optional
+OIDC authentication path is used, token signature verification is delegated to
+the `oidc-client-ts` peer dependency and the identity provider. See
+[SECURITY.md](./SECURITY.md) for the full cryptographic and post-quantum (PQC)
+readiness posture, including why PQC adoption for OIDC is gated on upstream
+support.

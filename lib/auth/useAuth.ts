@@ -36,11 +36,9 @@ interface StoredRedirectState {
  * Generate a unique state ID for storing redirect location
  */
 function generateStateId(): string {
-    // Use crypto.randomUUID() if available, otherwise fallback to timestamp + random
-    if (typeof crypto !== "undefined" && crypto.randomUUID) {
-        return crypto.randomUUID();
-    }
-    return `${Date.now()}-${Math.random().toString(36).substring(2, 15)}`;
+    // CSPRNG-backed UUID. crypto.randomUUID() is available in every secure-context
+    // browser/runtime this library targets, so no non-cryptographic fallback is needed.
+    return crypto.randomUUID();
 }
 
 /**
